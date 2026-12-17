@@ -81,6 +81,17 @@ xcodegen generate
 
 `Config/Local.xcconfig` está en `.gitignore`.
 
+
+### Instalar como app
+
+```sh
+Scripts/install.sh
+```
+
+Compila la versión Release (solo Apple Silicon) y la deja en `/Applications/Meeting Sentinel.app`.
+Repite el comando tras cada cambio. La primera vez macOS pide de nuevo los permisos (captura de
+audio, notificaciones, reconocimiento de voz), porque la app instalada es otra copia.
+
 ## Permisos
 
 | Permiso | Para qué | Dónde se gestiona |
