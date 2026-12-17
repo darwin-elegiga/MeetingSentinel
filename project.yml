@@ -1,0 +1,52 @@
+name: MeetingSentinel
+options:
+  createIntermediateGroups: true
+  deploymentTarget:
+    macOS: "26.0"
+
+packages:
+  SentinelCore:
+    path: Packages/SentinelCore
+  WhisperEngine:
+    path: Packages/WhisperEngine
+  DiarizationEngine:
+    path: Packages/DiarizationEngine
+  SemanticEngine:
+    path: Packages/SemanticEngine
+
+targets:
+  MeetingSentinel:
+    type: application
+    platform: macOS
+    sources:
+      - path: MeetingSentinel
+    configFiles:
+      Debug: Config/Base.xcconfig
+      Release: Config/Base.xcconfig
+    dependencies:
+      - package: SentinelCore
+      - package: WhisperEngine
+      - package: DiarizationEngine
+      - package: SemanticEngine
+    info:
+      path: Config/Info.plist
+      properties:
+        CFBundleDisplayName: Meeting Sentinel
+        LSApplicationCategoryType: public.app-category.productivity
+        NSAudioCaptureUsageDescription: Meeting Sentinel escucha el audio de Chrome para transcribir tus reuniones en este Mac. El audio no se guarda ni sale del equipo.
+        NSSpeechRecognitionUsageDescription: Meeting Sentinel usa el reconocimiento de voz de Apple, en este Mac, para detectar tus palabras clave al instante. El audio no sale del equipo.
+        NSMicrophoneUsageDescription: Si lo activas, Meeting Sentinel usa el micrófono para reconocer tu propia voz en la transcripción. El audio no se guarda.
+    entitlements:
+      path: Config/MeetingSentinel.entitlements
+      properties:
+        com.apple.security.device.audio-input: true
+
+schemes:
+  MeetingSentinel:
+    build:
+      targets:
+        MeetingSentinel: all
+    run:
+      config: Debug
+    archive:
+      config: Release

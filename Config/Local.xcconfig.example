@@ -1,0 +1,6 @@
+// Copy this file to Config/Local.xcconfig (ignored by git) and set your team ID.
+// A stable Apple Development signature keeps macOS privacy permissions across rebuilds.
+
+CODE_SIGN_STYLE = Automatic
+CODE_SIGN_IDENTITY = Apple Development
+DEVELOPMENT_TEAM = YOUR_TEAM_ID

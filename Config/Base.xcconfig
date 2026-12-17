@@ -1,0 +1,26 @@
+// Shared build settings for Meeting Sentinel.
+
+PRODUCT_NAME = Meeting Sentinel
+PRODUCT_BUNDLE_IDENTIFIER = dev.meetingsentinel.MeetingSentinel
+MARKETING_VERSION = 0.1.0
+CURRENT_PROJECT_VERSION = 1
+MACOSX_DEPLOYMENT_TARGET = 26.0
+
+SWIFT_VERSION = 6.0
+SWIFT_STRICT_CONCURRENCY = complete
+
+// Not sandboxed: later phases launch local tools. Hardened runtime is requested, but an
+// ad-hoc signed build does not get it; signing with a team (Local.xcconfig) does.
+ENABLE_APP_SANDBOX = NO
+ENABLE_HARDENED_RUNTIME = YES
+
+// Ad-hoc signing by default so the project builds on any Mac. macOS ties privacy permissions
+// to the signature, so ad-hoc builds may ask again after every rebuild: create
+// Config/Local.xcconfig from Local.xcconfig.example to sign with your own team.
+CODE_SIGN_STYLE = Manual
+CODE_SIGN_IDENTITY = -
+DEVELOPMENT_TEAM =
+
+ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon
+
+#include? "Local.xcconfig"
